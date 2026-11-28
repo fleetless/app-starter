@@ -38,6 +38,7 @@ copy has to change.
 - The README's console steps name the legal notice and the privacy policy:
   six settings, not five. Without both, an invitation, a registration and an
   accepted invitation answer `legal_links_missing`.
+- `@fleetless/sdk` 5.2.1.
 
 ## [1.6.0] — 2026-11-06
 
