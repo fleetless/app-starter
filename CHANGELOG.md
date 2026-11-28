@@ -9,6 +9,8 @@ copy has to change.
 
 ## [Unreleased]
 
+## [1.7.0] — 2026-11-28
+
 ### Added
 
 - **The MCP consent page names where a client comes from and where the answer
