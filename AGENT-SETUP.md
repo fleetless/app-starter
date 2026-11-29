@@ -1,9 +1,9 @@
 # 🤖 Set it up with an agent
 
-The six console steps in the README can also be handled by an agent. Paste
-the prompt into an MCP client connected to the Fleetless central endpoint,
+An agent can do the six console steps in the README. Paste the prompt into
+an MCP client connected to the Fleetless central endpoint,
 `https://mcp.fleetless.dev`, signed in as a Fleetless user of your
-organisation — Claude, Cursor, Claude Code, anything that speaks MCP. The
+organisation: Claude, Cursor, Claude Code or anything else that speaks MCP. The
 agent asks you nine things once, a tenth only if there is no role `operate`,
 and does the rest.
 
@@ -17,8 +17,8 @@ to it over MCP (Plus and above), and the addresses of the app's legal notice
 and privacy policy: two public `https://` pages Fleetless checks load before it
 lets anyone in.
 
-It cannot choose a password — the invitation is where the person sets one,
-when the app signs in by password — and it cannot publish a robot that
+It cannot choose a password (the invitation is where the person sets one,
+when the app signs in by password), and it cannot publish a robot that
 exposes nothing. A robot whose configuration has no datapoints, actions,
 services, publishers or cameras is attached and named in the report.
 

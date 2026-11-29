@@ -22,7 +22,7 @@ pnpm lint && pnpm typecheck && pnpm test && node --test '.github/release/*.test.
 | Command | What it does |
 |---|---|
 | `pnpm lint` | ESLint over the project. |
-| `pnpm typecheck` | Nuxt's typecheck, plus the `test/` project — a widened union in a fixture typechecks clean under the first alone. |
+| `pnpm typecheck` | Nuxt's typecheck, plus the `test/` project: a widened union in a fixture typechecks clean under the first alone. |
 | `pnpm test` | The vitest suite. |
 | `node --test '.github/release/*.test.mjs'` | The release logic's own tests. |
 | `pnpm build` | The production build. |
@@ -55,7 +55,7 @@ can need code changes. Merge it once CI is green.
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
 `feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `refactor:`, `test:`.
 
-Everything here is written in **English** — code, comments, commit messages,
+Everything here is written in English: code, comments, commit messages,
 documentation.
 
 ## Code of conduct
@@ -64,5 +64,5 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE). A contribution is accepted under the same
+MIT: see [LICENSE](LICENSE). A contribution is accepted under the same
 licence as the rest of the repository.
