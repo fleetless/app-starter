@@ -1,6 +1,6 @@
 # Fleetless App Starter
 
-**Your robot, as an app. This is where the app starts.**
+**Your robot as an app, and the place that app starts from.**
 
 A template on [`@fleetless/sdk`](https://www.npmjs.com/package/@fleetless/sdk)
 and the [Nuxt UI dashboard](https://github.com/nuxt-ui-templates/dashboard):
@@ -8,12 +8,14 @@ every screen an app user can reach, already built. Sign-in, registration,
 verification, invitations, password reset, single sign-on, the MCP consent
 screen; the robots the signed-in person reaches; and on each robot every
 datapoint, action, service, publisher, camera, run history and asset their
-role reaches. Fleetless has no end-user UI of its own. This is yours.
+role reaches. Fleetless hosts only the pages behind a mailed link and the MCP
+sign-in, until you point them here (step 2 below). The rest of an app user's
+UI is this one, and it is yours.
 
-What a screen shows is decided by the person's **role**, an organization role
+What a screen shows is decided by the person's role, an organization role
 set up in the [Fleetless Console](https://console.fleetless.dev) and re-read on
 every call. A role that reaches nothing sees a polite empty page; a role that
-reaches everything sees it all. The app does not decide, it draws.
+reaches everything sees it all. The app only draws what it is told.
 
 ## 🚀 Run it
 
@@ -28,8 +30,8 @@ pnpm dev                  # http://localhost:3000
 `NUXT_PUBLIC_API_URL` is the cloud the app talks to: `http://localhost:8080`
 for a local dev stack, `https://api.fleetless.dev` for the real one.
 
-Reaching the dev server by DNS name — a tunnel, a machine on the office
-network — means listing that name in `NUXT_DEV_ALLOWED_HOSTS`. Vite refuses
+Reaching the dev server by DNS name (a tunnel, a machine on the office
+network) means listing that name in `NUXT_DEV_ALLOWED_HOSTS`. Vite refuses
 a host header it was not told about, which is what stops a DNS-rebinding
 attack on your dev server; localhost and plain IP addresses need no entry.
 
@@ -69,7 +71,7 @@ you can tell a missing setting from a broken app.
    `NUXT_PUBLIC_APP_IDENTIFIER`. (Without it: every call answers `not_found`.)
 2. **Registration page.** `allowed_origins`: `http://localhost:3000`, a bare
    origin, no path, no trailing slash. (Without it: every call fails as a
-   network error with no status and no body — the browser refuses the answer
+   network error with no status and no body: the browser refuses the answer
    before your code sees it.)
 
    Optional, once the starter runs somewhere the people you invite can
@@ -113,7 +115,7 @@ Then sign in. The robot appears; click it.
 
 ## 📒 Data: collections
 
-A robot is not the only thing an app keeps track of. [`collections.yaml`](collections.yaml)
+An app keeps track of more than robots. [`collections.yaml`](collections.yaml)
 is the schema of the app's own data: collections of records, their fields,
 and the roles that may read and write them. There is one such document per
 app. The starter ships one collection, a `logbook` that belongs to robots, and
@@ -167,9 +169,9 @@ and export are in [App Data](https://docs.fleetless.dev/concepts/app-data/).
 
 ## 🎨 Make it yours
 
-- `app/app.config.ts` — the app's name, its description, the four brand
+- `app/app.config.ts`: the app's name, its description, the four brand
   files, the primary colour.
-- `public/brand/` — four files, replaced in place; nothing reads them by
+- `public/brand/`: four files, replaced in place; nothing reads them by
   another name. `icon-light.svg` and `logo-light.svg` are dark ink for a
   light ground; `icon-dark.svg` and `logo-dark.svg` are light ink for a dark
   one. The page picks by theme, because an `<img>` takes no colour from the
@@ -219,5 +221,5 @@ Email **security@fleetless.dev** rather than opening a public issue. See
 
 ## 📜 Licence
 
-MIT — see [LICENSE](LICENSE). Maintained by
+MIT: see [LICENSE](LICENSE). Maintained by
 [Dehne Robotik GmbH](https://dehne-robotik.de). Questions: hello@fleetless.dev.
