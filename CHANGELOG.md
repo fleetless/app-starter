@@ -16,6 +16,7 @@ copy has to change.
   `AGENT-SETUP.md` is unchanged. The README no longer says Fleetless has no UI
   for app users: it hosts the pages behind a mailed link and the MCP sign-in
   until the app's Sign-in page points them at the starter.
+- `@fleetless/sdk` 5.3.0.
 
 ## [1.7.0] — 2026-11-28
 

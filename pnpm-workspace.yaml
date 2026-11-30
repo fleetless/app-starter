@@ -6,4 +6,4 @@ allowBuilds:
   unrs-resolver: false
   vue-demi: false
 minimumReleaseAgeExclude:
-  - '@fleetless/sdk@5.2.1'
+  - '@fleetless/sdk@5.3.0'
