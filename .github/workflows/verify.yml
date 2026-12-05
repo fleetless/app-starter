@@ -16,6 +16,11 @@ concurrency:
   group: verify-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
   cancel-in-progress: true
 
+# Read only, here and in every copy made from the template, whatever the
+# copy's owner set as the default for workflow tokens.
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -41,10 +46,15 @@ jobs:
       # repository carries in .github/release/scanning.mjs, whose tests the
       # step above ran: every action pinned by commit, `pnpm audit --prod`
       # against audit-allowlist.json, and no secret in the commits this run
-      # brings (redacted: this log is public).
-      - run: node .github/release/scanning.mjs pins
-      - run: node .github/release/scanning.mjs audit --public
+      # brings (redacted: this log is public). Here only: a copy made from
+      # the template would inherit an allowlist whose entries expire on our
+      # schedule (the README says so).
+      - if: github.repository == 'fleetless/app-starter'
+        run: node .github/release/scanning.mjs pins
+      - if: github.repository == 'fleetless/app-starter'
+        run: node .github/release/scanning.mjs audit --public
       - name: leaks in this run's commits
+        if: github.repository == 'fleetless/app-starter'
         env:
           EVENT: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
