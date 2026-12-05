@@ -16,12 +16,20 @@ concurrency:
   group: verify-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
   cancel-in-progress: true
 
+# Read only, here and in every copy made from the template, whatever the
+# copy's owner set as the default for workflow tokens.
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          # The secret scan reads the commits this run brings.
+          fetch-depth: 0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
           package-manager-cache: false
@@ -34,6 +42,25 @@ jobs:
       # release.mjs must pass (spec: "The release logic lives in each
       # repository").
       - run: node --test '.github/release/*.test.mjs'
+      # The scan gates (fleetless/fleetless#1419), from the copy every
+      # repository carries in .github/release/scanning.mjs, whose tests the
+      # step above ran: every action pinned by commit, `pnpm audit --prod`
+      # against audit-allowlist.json, and no secret in the commits this run
+      # brings (redacted: this log is public). Here only: a copy made from
+      # the template would inherit an allowlist whose entries expire on our
+      # schedule (the README says so).
+      - if: github.repository == 'fleetless/app-starter'
+        run: node .github/release/scanning.mjs pins
+      - if: github.repository == 'fleetless/app-starter'
+        run: node .github/release/scanning.mjs audit --public
+      - name: leaks in this run's commits
+        if: github.repository == 'fleetless/app-starter'
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: node .github/release/scanning.mjs leaks
       - run: pnpm build
       # docker-compose.yaml parses, with the defaults a fresh clone has.
       - run: docker compose config --quiet

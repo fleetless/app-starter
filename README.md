@@ -214,6 +214,14 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 `pnpm generate` writes a static `dist/` any web server can serve; the cloud
 is the only backend.
 
+Here, CI also runs scan gates: every action pinned by commit, `pnpm audit
+--prod` against `audit-allowlist.json`, and a secret scan of new commits.
+They run only in fleetless/app-starter, because that list's entries expire on
+our schedule, not yours. In your copy, delete `audit-allowlist.json`, or keep
+a list of your own and drop the `if:` lines in `.github/workflows/verify.yml`.
+`.github/dependabot.yml` opens update pull requests in your copy too; delete
+it if you do not want them.
+
 ## 🔒 Reporting a security issue
 
 Email **security@fleetless.dev** rather than opening a public issue. See
