@@ -22,10 +22,12 @@ copy has to change.
 - The dependencies moved up within their ranges (fleetless/fleetless#1419):
   Nuxt 4.7.1, Vite 8.4.1, Vue 3.5.47, Nuxt UI 4.13.1 and the rest of the
   lockfile. `pnpm audit --prod` drops from 103 advisories, 4 of them critical,
-  to 22. Those are in tar and minimatch, which only Nuxt's build pulls in;
-  neither is in `.output`. Nuxt 4.7.1 needs Node 22.22.3 or later within 22
-  (its `engines`: `^22.22.3 || ^24.15.0 || >=26.0.0`). Port it: `pnpm update`
-  in your copy, on a Node that new.
+  to 2. Both are in minimatch, which only Nuxt's build pulls in; it is not in
+  `.output`. tar, another package of that build, is held at 8 by an override in
+  `pnpm-workspace.yaml`, since its fixes stop there. Nuxt 4.7.1 needs Node
+  22.22.3 or later within 22 (its `engines`: `^22.22.3 || ^24.15.0 ||
+  >=26.0.0`). Port it: copy the override, then `pnpm update` in your copy, on
+  a Node that new.
 
 ## [1.7.0] — 2026-11-28
 
