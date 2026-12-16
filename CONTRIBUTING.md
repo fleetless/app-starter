@@ -29,6 +29,9 @@ pnpm lint && pnpm typecheck && pnpm test && node --test '.github/release/*.test.
 
 ## Pull requests
 
+Maintainers answer issues, discussions, pull requests and mail, each from
+their own account.
+
 **CI runs on GitHub-hosted runners** (`ubuntu-latest`): this is a public
 repository, and a pull request here is a stranger's code. `verify.yml` runs
 these same commands on every pull request, forks included, and on every
