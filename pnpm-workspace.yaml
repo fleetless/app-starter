@@ -7,3 +7,5 @@ allowBuilds:
   vue-demi: false
 minimumReleaseAgeExclude:
   - '@fleetless/sdk@5.2.1'
+overrides:
+  tar@<8.0.0: ^8.0.0
