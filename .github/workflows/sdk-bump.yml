@@ -1,7 +1,7 @@
 # sdk leads, app-starter follows (spec "app-starter"): a released
 # @fleetless/sdk opens the pull request that pins it here, exactly. Its CI
 # shows whether the template still builds against it. It does not merge
-# itself — a major can need code changes, so a person or an agent merges it.
+# itself — a major can need code changes, so a maintainer merges it.
 #
 # Sent by fleetless/fleetless promote.yml when it moves `latest` to an sdk
 # version (spec 2026-10-06-staging-environment §9.6); run by hand with the
