@@ -12,14 +12,14 @@ copy has to change.
 ### Changed
 
 - The README, `AGENT-SETUP.md`, `CONTRIBUTING.md` and `SECURITY.md` say the
-  same in plainer words (fleetless/fleetless#1322). The prompt block in
+  same in plainer words. The prompt block in
   `AGENT-SETUP.md` is unchanged. The README no longer says Fleetless has no UI
   for app users: it hosts the pages behind a mailed link and the MCP sign-in
   until the app's Sign-in page points them at the starter.
 
 ### Security
 
-- The dependencies moved up within their ranges (fleetless/fleetless#1419):
+- The dependencies moved up within their ranges:
   Nuxt 4.7.1, Vite 8.4.1, Vue 3.5.47, Nuxt UI 4.13.1 and the rest of the
   lockfile. `pnpm audit --prod` drops from 103 advisories, 4 of them critical,
   to 2. Both are in minimatch, which only Nuxt's build pulls in; it is not in
@@ -34,7 +34,7 @@ copy has to change.
 ### Added
 
 - **The MCP consent page names where a client comes from and where the answer
-  goes** (fleetless/fleetless#1218). A client may use the HTTPS URL of its
+  goes**. A client may use the HTTPS URL of its
   Client ID Metadata Document as `client_id`; `/mcp/:interaction` shows the
   domain that document came from, the host the answer is sent to, and a
   warning when that host is this computer. **Account › Connections** shows the
@@ -121,9 +121,8 @@ copy has to change.
 - `AGENT-SETUP.md` now calls the bundled MCP tools with explicit actions and
   looks up each action's exact inputs with `docs.describe` before using it.
 - `sdk-bump.yml` pins an `@fleetless/sdk` version only once it is promoted
-  to production, never a release still on npm's `staging` dist-tag alone
-  (spec 2026-10-06-staging-environment §9.6). It now runs on the
-  `sdk-promoted` dispatch from `fleetless/fleetless promote.yml`, not on
+  to production, never a release still on npm's `staging` dist-tag alone. It now runs on the
+  `sdk-promoted` dispatch the promotion to production sends, not on
   sdk's own release; `scripts/promoted.mjs` is the gate.
 
 ## [1.3.0] — 2026-10-05

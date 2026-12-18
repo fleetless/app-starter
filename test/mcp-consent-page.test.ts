@@ -7,7 +7,7 @@ import ConsentPage from '~/pages/mcp/[interaction].vue'
 import ConnectionsPage from '~/pages/account/connections.vue'
 
 /**
- * fleetless/fleetless#1218: a client may present the URL of its Client ID
+ * A client may present the URL of its Client ID
  * Metadata Document. The consent page shows the domain that document came
  * from, where the answer goes, and warns when that is this computer; the
  * connections list shows the domain beside the unverified name.

@@ -6,7 +6,7 @@ const exposure = (slug: string, kind: McpRobotDatasheet['exposures'][number]['ki
   ({ slug, kind, description: null, unit: null, decimals: null, input_schema: null })
 
 const sheet = (exposures: McpRobotDatasheet['exposures'], capabilities = { job_history: false, assets: false }): McpRobotDatasheet =>
-  ({ robot_id: 'r', robot_name: 'rx1', capabilities, exposures })
+  ({ robot_id: 'r', robot_name: 'demo-bot', capabilities, exposures })
 
 describe('tabsFor', () => {
   it('has one tab per kind present, in a fixed order, with its count', () => {
