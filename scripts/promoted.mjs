@@ -5,9 +5,8 @@
  *
  * Run as `node scripts/promoted.mjs <version>` by sdk-bump.yml, right after
  * it has picked the version to pin. sdk's release publishes a final version
- * under the npm dist-tag `staging` only (spec 2026-10-06-staging-environment
- * §9.6); `latest` moves to it, and never backwards, when that release is
- * promoted to production (fleetless/fleetless promote.yml). A version
+ * under the npm dist-tag `staging` only; `latest` moves to it, and never
+ * backwards, when that release is promoted to production. A version
  * `staging` carries but `latest` does not is still being tested — pinning it
  * here would ship the public template against a release production has not
  * accepted. `version <= latest` is exactly "promoted".

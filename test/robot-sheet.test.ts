@@ -13,7 +13,7 @@ const fake = vi.hoisted(() => ({
 }))
 mockNuxtImport('useFleetless', () => () => ({ robots: { describe: fake.describe }, collections: { definitions: fake.definitions } }))
 
-const nothing: McpRobotDatasheet = { robot_id: ROBOT, robot_name: 'rx1', capabilities: { job_history: false, assets: false }, exposures: [] }
+const nothing: McpRobotDatasheet = { robot_id: ROBOT, robot_name: 'demo-bot', capabilities: { job_history: false, assets: false }, exposures: [] }
 const logbook = { key: 'logbook', label: 'Logbook' }
 
 let sheetPage: ReturnType<typeof useDatasheet>
@@ -55,7 +55,7 @@ describe('the robot page\'s sheet', () => {
     await mountSuspended(Harness)
     await sheetPage.reload()
 
-    expect(sheetPage.sheet.value?.robot_name).toBe('rx1')
+    expect(sheetPage.sheet.value?.robot_name).toBe('demo-bot')
     expect(sheetPage.logbook.value).toBe(false)
     expect(sheetPage.problem.value).toBeNull()
   })

@@ -9,8 +9,8 @@ import { afterEach, describe, expect, it } from 'vitest'
 /**
  * `scripts/promoted.mjs` is the gate `sdk-bump.yml` runs before it ever pins
  * an sdk version: a version npm's `staging` dist-tag carries but `latest`
- * does not is still being tested in staging, not yet promoted to production
- * (spec 2026-10-06-staging-environment §9.6). `npm` on `PATH` is a stub that
+ * does not is still being tested in staging, not yet promoted to production.
+ * `npm` on `PATH` is a stub that
  * prints a fixed `dist-tags` document, or fails outright for the registry-error
  * case; a real release workflow talks to the real registry.
  *

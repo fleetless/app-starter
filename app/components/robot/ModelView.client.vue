@@ -4,9 +4,9 @@
 // installs one URL modifier on the LoadingManager, so every mesh, texture and
 // `.dae`-embedded image is fetched with the bearer token first. That is why
 // `createMeshLoader` must not be installed on the same manager.
-// The `data-*` hooks on the wrapper and the canvas are a contract with
-// fleetless/fleetless `infra/browser/app-starter-check.mjs` and
-// `textured-render-check.mjs`: rename one and those checks fail.
+// The `data-*` hooks on the wrapper and the canvas are a contract with the
+// browser checks run against the deployed starter: rename one and those
+// checks fail.
 import { AmbientLight, Box3, DirectionalLight, LoadingManager, Mesh, PerspectiveCamera, Scene, Texture, Vector3, WebGLRenderer, type Material } from 'three'
 import URDFLoader from 'urdf-loader'
 import { FleetlessError, type DatapointSubscription, type UrdfSceneResources } from '@fleetless/sdk'

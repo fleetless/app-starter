@@ -151,7 +151,7 @@ describe('RobotModelView', () => {
 // make it y-up. Inside a URDF link, which is z-up already, that would turn the
 // mesh a second time. urdf-loader 0.13.1 resets every loaded mesh's rotation, so
 // the mesh stands as written; ModelView relies on that and has no loadMeshCb of
-// its own. This pins it against the real urdf-loader (fleetless/fleetless#1336).
+// its own. This pins it against the real urdf-loader.
 const ZUP_TRIANGLE_DAE = `<?xml version="1.0" encoding="utf-8"?>
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
   <asset><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
