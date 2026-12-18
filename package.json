@@ -16,15 +16,15 @@
   },
   "dependencies": {
     "@fleetless/sdk": "5.2.1",
-    "@iconify-json/lucide": "^1.2.164",
-    "@nuxt/ui": "^4.13.1",
+    "@iconify-json/lucide": "^1.2.166",
+    "@nuxt/ui": "^4.13.2",
     "@vueuse/core": "^14.4.0",
     "@vueuse/nuxt": "^14.4.0",
-    "livekit-client": "^2.26.2",
+    "livekit-client": "^2.26.3",
     "nuxt": "^4.7.1",
     "qrcode": "^1.5.4",
     "tailwindcss": "^4.3.5",
-    "three": "0.186.1",
+    "three": "0.187.0",
     "uplot": "^1.6.32",
     "urdf-loader": "0.13.1",
     "vue": "^3.5.47",
@@ -32,15 +32,15 @@
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
-    "@nuxt/test-utils": "^4.4.0",
+    "@nuxt/test-utils": "^4.5.0",
     "@types/qrcode": "^1.5.6",
-    "@types/three": "0.186.0",
+    "@types/three": "0.187.0",
     "@vue/test-utils": "^2.6.0",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "happy-dom": "^20.14.6",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.1"
   },
   "packageManager": "pnpm@12.4.1"
 }
