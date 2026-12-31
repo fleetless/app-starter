@@ -14,6 +14,20 @@
       "reachable": false,
       "reason": "Build only: nitropack's archiver, for zip presets this app does not build; not in .output. readdir-glob still takes this minimatch.",
       "review_by": "2027-03-04"
+    },
+    {
+      "id": "GHSA-ph72-6qx5-m2gq",
+      "package": "glob",
+      "reachable": false,
+      "reason": "Build only: nitropack's file tracer @vercel/nft runs it on the app's own files; not in .output. The newest @vercel/nft still asks for glob ^14.",
+      "review_by": "2027-03-04"
+    },
+    {
+      "id": "GHSA-w4g8-mp59-hhc3",
+      "package": "glob",
+      "reachable": false,
+      "reason": "Build only: nitropack's file tracer @vercel/nft runs it on the app's own files; not in .output. The newest @vercel/nft still asks for glob ^14.",
+      "review_by": "2027-03-04"
     }
   ]
 }
