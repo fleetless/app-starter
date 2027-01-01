@@ -13,7 +13,7 @@ email address of the first app user, whether that person gets the invitation
 by mail or as a link you pass on, whether mailed links should open in the
 starter rather than on Fleetless's hosted pages (not until it runs somewhere
 the people you invite can reach), whether the app's users may connect AI tools
-to it over MCP (Plus and above), and the addresses of the app's legal notice
+to it over MCP (every tier has it), and the addresses of the app's legal notice
 and privacy policy: two public `https://` pages Fleetless checks load before it
 lets anyone in.
 
@@ -40,7 +40,7 @@ You are setting up a Fleetless app for the app-starter template using the Fleetl
    (e) the email address of the first app user;
    (f) whether Fleetless should mail the invitation, or hand me the link;
    (g) whether mailed links and the MCP sign-in should open in this app instead of on Fleetless's hosted pages — default no; yes only once the app runs at an origin the people I invite can reach;
-   (h) whether the app's users may connect AI tools such as Claude to this app over MCP — default no; it needs the Plus plan or above;
+   (h) whether the app's users may connect AI tools such as Claude to this app over MCP — default no; every tier has it;
    (i) the addresses of the app's legal notice and privacy policy — two public https:// pages; Fleetless checks that both load and lets nobody into the app before both are set. I may give none yet.
 
 2. Create the app with console_apps_write, action create: name, identifier and the chosen robot_ids. Keep the app id.
