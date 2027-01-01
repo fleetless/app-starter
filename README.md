@@ -69,10 +69,10 @@ you can tell a missing setting from a broken app.
 
 1. **Create an app** on the Apps page. Its identifier goes into `.env` as
    `NUXT_PUBLIC_APP_IDENTIFIER`. (Without it: every call answers `not_found`.)
-2. **Registration page.** `allowed_origins`: `http://localhost:3000`, a bare
-   origin, no path, no trailing slash. (Without it: every call fails as a
-   network error with no status and no body: the browser refuses the answer
-   before your code sees it.)
+2. **Sign-in page, under Registration.** `allowed_origins`:
+   `http://localhost:3000`, a bare origin, no path, no trailing slash.
+   (Without it: every call fails as a network error with no status and no
+   body: the browser refuses the answer before your code sees it.)
 
    Optional, once the starter runs somewhere the people you invite can
    reach: on the app's **Sign-in** page, under **Pages**, switch
