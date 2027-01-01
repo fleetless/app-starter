@@ -29,6 +29,14 @@ copy has to change.
   >=26.0.0`). Port it: copy the override, then `pnpm update` in your copy, on
   a Node that new.
 
+- node-forge, tar, minimatch and glob moved up within their ranges. Only
+  Nuxt's build pulls them in, and none of them is in `.output`. Two advisories
+  on glob are fixed in glob 15 only, which Nuxt's file tracer does not take
+  yet, so the audit's allowlist names them. `packageManager` names pnpm
+  12.10.0. Port it: set the same `packageManager`, then run
+  `pnpm update node-forge tar minimatch @isaacs/nonrecursive-glob-match glob`
+  in your copy.
+
 ## [1.7.0] — 2026-11-28
 
 ### Added
